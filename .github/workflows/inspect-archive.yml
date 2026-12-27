@@ -22,3 +22,4 @@ jobs:
           name: extracted-cheat-archive
           path: extracted/
           retention-days: 1
+
