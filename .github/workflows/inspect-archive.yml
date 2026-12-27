@@ -1,0 +1,24 @@
+name: Inspect cheat archive
+on:
+  push:
+    paths:
+      - ".github/workflows/inspect-archive.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract archive
+        run: |
+          mkdir extracted
+          unzip -q rpg-mz-cheat-1.14.2-core.zip -d extracted
+          find extracted -maxdepth 4 -type f | sort
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extracted-cheat-archive
+          path: extracted/
+          retention-days: 1
